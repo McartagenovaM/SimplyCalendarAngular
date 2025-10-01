@@ -300,6 +300,179 @@
         }
       },
       {
+        "HashCode": -905887066,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Pages.Index",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Index"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Pages.Index",
+          "Common.TypeNameIdentifier": "Index",
+          "Common.TypeNamespace": "CalendarWasm.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -86913095,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Pages.Index",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "CalendarWasm.Pages.Index"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Pages.Index",
+          "Common.TypeNameIdentifier": "Index",
+          "Common.TypeNamespace": "CalendarWasm.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -1767240238,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Components.Calendar",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Calendar"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Components.Calendar",
+          "Common.TypeNameIdentifier": "Calendar",
+          "Common.TypeNamespace": "CalendarWasm.Components",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -1717821831,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Components.Calendar",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "CalendarWasm.Components.Calendar"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Components.Calendar",
+          "Common.TypeNameIdentifier": "Calendar",
+          "Common.TypeNamespace": "CalendarWasm.Components",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -634595266,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Components.EventForm",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "EventForm"
+          }
+        ],
+        "BoundAttributes": [
+          {
+            "Kind": "Components.Component",
+            "Name": "Event",
+            "TypeName": "CalendarWasm.Models.CalendarEvent",
+            "Metadata": {
+              "Common.PropertyName": "Event",
+              "Common.GloballyQualifiedTypeName": "global::CalendarWasm.Models.CalendarEvent"
+            }
+          },
+          {
+            "Kind": "Components.Component",
+            "Name": "OnSave",
+            "TypeName": "Microsoft.AspNetCore.Components.EventCallback<CalendarWasm.Models.CalendarEvent>",
+            "Metadata": {
+              "Common.PropertyName": "OnSave",
+              "Common.GloballyQualifiedTypeName": "global::Microsoft.AspNetCore.Components.EventCallback<global::CalendarWasm.Models.CalendarEvent>",
+              "Components.EventCallback": "True"
+            }
+          },
+          {
+            "Kind": "Components.Component",
+            "Name": "OnCancel",
+            "TypeName": "Microsoft.AspNetCore.Components.EventCallback",
+            "Metadata": {
+              "Common.PropertyName": "OnCancel",
+              "Common.GloballyQualifiedTypeName": "global::Microsoft.AspNetCore.Components.EventCallback",
+              "Components.EventCallback": "True"
+            }
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Components.EventForm",
+          "Common.TypeNameIdentifier": "EventForm",
+          "Common.TypeNamespace": "CalendarWasm.Components",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1557600767,
+        "Kind": "Components.Component",
+        "Name": "CalendarWasm.Components.EventForm",
+        "AssemblyName": "CalendarWasm",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "CalendarWasm.Components.EventForm"
+          }
+        ],
+        "BoundAttributes": [
+          {
+            "Kind": "Components.Component",
+            "Name": "Event",
+            "TypeName": "CalendarWasm.Models.CalendarEvent",
+            "Metadata": {
+              "Common.PropertyName": "Event",
+              "Common.GloballyQualifiedTypeName": "global::CalendarWasm.Models.CalendarEvent"
+            }
+          },
+          {
+            "Kind": "Components.Component",
+            "Name": "OnSave",
+            "TypeName": "Microsoft.AspNetCore.Components.EventCallback<CalendarWasm.Models.CalendarEvent>",
+            "Metadata": {
+              "Common.PropertyName": "OnSave",
+              "Common.GloballyQualifiedTypeName": "global::Microsoft.AspNetCore.Components.EventCallback<global::CalendarWasm.Models.CalendarEvent>",
+              "Components.EventCallback": "True"
+            }
+          },
+          {
+            "Kind": "Components.Component",
+            "Name": "OnCancel",
+            "TypeName": "Microsoft.AspNetCore.Components.EventCallback",
+            "Metadata": {
+              "Common.PropertyName": "OnCancel",
+              "Common.GloballyQualifiedTypeName": "global::Microsoft.AspNetCore.Components.EventCallback",
+              "Components.EventCallback": "True"
+            }
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "CalendarWasm.Components.EventForm",
+          "Common.TypeNameIdentifier": "EventForm",
+          "Common.TypeNamespace": "CalendarWasm.Components",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
         "HashCode": -1439269147,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>",
@@ -16567,6 +16740,11 @@
       "FileKind": "component"
     },
     {
+      "FilePath": "/home/user/calendarapp/Components/Calendar.razor",
+      "TargetPath": "Components\\Calendar.razor",
+      "FileKind": "component"
+    },
+    {
       "FilePath": "/home/user/calendarapp/Layout/MainLayout.razor",
       "TargetPath": "Layout\\MainLayout.razor",
       "FileKind": "component"
@@ -16582,8 +16760,18 @@
       "FileKind": "component"
     },
     {
+      "FilePath": "/home/user/calendarapp/Components/EventForm.razor",
+      "TargetPath": "Components\\EventForm.razor",
+      "FileKind": "component"
+    },
+    {
       "FilePath": "/home/user/calendarapp/Pages/Home.razor",
       "TargetPath": "Pages\\Home.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/user/calendarapp/Pages/Index.razor",
+      "TargetPath": "Pages\\Index.razor",
       "FileKind": "component"
     }
   ],

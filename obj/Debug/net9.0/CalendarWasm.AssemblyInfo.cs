@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CalendarWasm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c563c9a44841dbbe817591d0613b21c07e887cbc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d71ee2456cc5faee1a4658b81158882518518c1a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CalendarWasm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CalendarWasm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

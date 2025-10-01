@@ -1,0 +1,89 @@
+@using CalendarWasm.Models
+@using CalendarWasm.Services
+@inject CalendarService CalendarService
+
+<div class="event-form-container">
+    <h3>@(Event.Id == Guid.Empty ? "New Event" : "Edit Event")</h3>
+    <form @onsubmit="HandleSubmit">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" class="form-control" @bind="Event.Title" />
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" class="form-control" @bind="Event.Description"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="start">Start</label>
+            <input id="start" type="datetime-local" class="form-control" @bind="Event.StartUtc" />
+        </div>
+        <div class="form-group">
+            <label for="end">End</label>
+            <input id="end" type="datetime-local" class="form-control" @bind="Event.EndUtc" />
+        </div>
+        <div class="form-group form-check">
+            <input id="all-day" type="checkbox" class="form-check-input" @bind="Event.AllDay" />
+            <label for="all-day" class="form-check-label">All day</label>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" class="form-control" @bind="Event.CategoryId">
+                @foreach (var category in _categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="attendees">Attendees</label>
+            <select id="attendees" multiple class="form-control" @bind="Event.AttendeeIds">
+                @foreach (var attendee in _attendees)
+                {
+                    <option value="@attendee.Id">@attendee.Name</option>
+                }
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input id="location" class="form-control" @bind="Event.Location" />
+        </div>
+        <div class="form-group">
+            <label for="color">Color</label>
+            <input id="color" type="color" class="form-control" @bind="Event.ColorHex" />
+        </div>
+        <div class="form-buttons">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" class="btn btn-secondary" @onclick="OnCancel">Cancel</button>
+            @if (Event.Id != Guid.Empty)
+            {
+                <button type="button" class="btn btn-danger" @onclick="HandleDelete">Delete</button>
+            }
+        </div>
+    </form>
+</div>
+
+@code {
+    [Parameter] public CalendarEvent Event { get; set; } = new();
+    [Parameter] public EventCallback<CalendarEvent> OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private List<Category> _categories = new();
+    private List<Attendee> _attendees = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _categories = await CalendarService.GetCategoriesAsync();
+        _attendees = await CalendarService.GetAttendeesAsync();
+    }
+
+    private async Task HandleSubmit()
+    {
+        await OnSave.InvokeAsync(Event);
+    }
+
+    private async Task HandleDelete()
+    {
+        await CalendarService.DeleteEventAsync(Event.Id);
+        await OnCancel.InvokeAsync();
+    }
+}

@@ -1,25 +1,79 @@
-
-:root {
-    --brand-primary: #2052B4;
+.calendar-container {
+    padding: 1rem;
 }
 
-/* Add your custom styles here */
-.table-zebra tbody tr:nth-child(odd) {
-    background-color: rgba(0, 0, 0, 0.05);
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
 }
 
-.event-pill {
-    padding: 0.25rem 0.5rem;
+.calendar-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.calendar-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.calendar-view-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid #dee2e6;
+}
+
+.month-grid .calendar-day {
+    height: 120px;
+    border: 1px solid #dee2e6;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+.month-grid .other-month {
+    background-color: #f8f9fa;
+}
+
+.week-grid .calendar-day {
+    border: 1px solid #dee2e6;
+    padding: 0.5rem;
+}
+
+.day-header {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.events {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.event {
+    padding: 0.25rem;
     border-radius: 0.25rem;
     color: white;
-    margin-bottom: 2px;
-    font-size: 0.8em;
+    font-size: 0.8rem;
     cursor: pointer;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-.event-pill-allday {
-    background-color: var(--brand-primary);
+.calendar-day-view .events {
+    margin-top: 1rem;
+}
+
+.event-form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }

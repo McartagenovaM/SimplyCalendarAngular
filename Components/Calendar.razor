@@ -1,0 +1,139 @@
+@using CalendarWasm.Models
+@using CalendarWasm.Services
+@inject CalendarService CalendarService
+@inject DateTimeService DateTimeService
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <div class="calendar-nav">
+            <button class="btn btn-secondary" @onclick="(() => ChangeMonth(-1))">◀</button>
+            <span class="calendar-title">@CurrentDate.ToString("MMMM yyyy")</span>
+            <button class="btn btn-secondary" @onclick="(() => ChangeMonth(1))">▶</button>
+        </div>
+        <div class="calendar-view-toggle">
+            <button class="btn @(View == CalendarViewKind.Month ? "btn-primary" : "btn-secondary")" @onclick="(() => SetView(CalendarViewKind.Month))">Month</button>
+            <button class="btn @(View == CalendarViewKind.Week ? "btn-primary" : "btn-secondary")" @onclick="(() => SetView(CalendarViewKind.Week))">Week</button>
+            <button class="btn @(View == CalendarViewKind.Day ? "btn-primary" : "btn-secondary")" @onclick="(() => SetView(CalendarViewKind.Day))">Day</button>
+        </div>
+    </div>
+
+    @if (View == CalendarViewKind.Month)
+    {
+        <div class="calendar-grid month-grid">
+            @foreach (var day in GetMonthDays())
+            {
+                <div class="calendar-day @(day.Month != CurrentDate.Month ? "other-month" : "")">
+                    <div class="day-header">@day.Day</div>
+                    <div class="events">
+                        @foreach (var ev in GetEventsForDay(day))
+                        {
+                            <div class="event" style="background-color: @ev.ColorHex">@ev.Title</div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (View == CalendarViewKind.Week)
+    {
+        <div class="calendar-grid week-grid">
+            @foreach (var day in GetWeekDays())
+            {
+                <div class="calendar-day">
+                    <div class="day-header">@day.ToString("ddd d")</div>
+                    <div class="events">
+                        @foreach (var ev in GetEventsForDay(day))
+                        {
+                            <div class="event" style="background-color: @ev.ColorHex">@ev.Title</div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (View == CalendarViewKind.Day)
+    {
+        <div class="calendar-day-view">
+            <div class="day-header">@CurrentDate.ToString("dddd, MMMM d")</div>
+            <div class="events">
+                @foreach (var ev in GetEventsForDay(CurrentDate))
+                {
+                    <div class="event" style="background-color: @ev.ColorHex">
+                        <div class="event-title">@ev.Title</div>
+                        <div class="event-time">@ev.StartUtc.ToLocalTime().ToString("t") - @ev.EndUtc.ToLocalTime().ToString("t")</div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private DateTime CurrentDate = DateTime.Today;
+    private CalendarViewKind View = CalendarViewKind.Month;
+    private List<CalendarEvent> _events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadEvents();
+    }
+
+    private async Task LoadEvents()
+    {
+        var range = GetCurrentViewRange();
+        _events = await CalendarService.GetEventsAsync(range.Item1, range.Item2);
+        StateHasChanged();
+    }
+
+    private (DateTime, DateTime) GetCurrentViewRange()
+    {
+        return View switch
+        {
+            CalendarViewKind.Month => DateTimeService.GetMonthRange(CurrentDate),
+            CalendarViewKind.Week => DateTimeService.GetWeekRange(CurrentDate),
+            CalendarViewKind.Day => DateTimeService.GetDayRange(CurrentDate),
+            _ => throw new InvalidOperationException("Invalid view"),
+        };
+    }
+
+    private IEnumerable<DateTime> GetMonthDays()
+    {
+        var (start, end) = DateTimeService.GetMonthRange(CurrentDate);
+        var monthStart = new DateTime(CurrentDate.Year, CurrentDate.Month, 1);
+        var dayOfWeek = (int)monthStart.DayOfWeek;
+        var firstDay = monthStart.AddDays(-dayOfWeek);
+
+        for (var i = 0; i < 42; i++)
+        {
+            yield return firstDay.AddDays(i);
+        }
+    }
+
+    private IEnumerable<DateTime> GetWeekDays()
+    {
+        var (start, _) = DateTimeService.GetWeekRange(CurrentDate);
+        for (var i = 0; i < 7; i++)
+        {
+            yield return start.AddDays(i);
+        }
+    }
+
+    private IEnumerable<CalendarEvent> GetEventsForDay(DateTime day)
+    {
+        var dayStart = day.Date;
+        var dayEnd = dayStart.AddDays(1);
+        return _events.Where(e => e.StartUtc < dayEnd && e.EndUtc > dayStart);
+    }
+
+    private async Task ChangeMonth(int delta)
+    {
+        CurrentDate = CurrentDate.AddMonths(delta);
+        await LoadEvents();
+    }
+
+    private async Task SetView(CalendarViewKind view)
+    {
+        View = view;
+        await LoadEvents();
+    }
+}
