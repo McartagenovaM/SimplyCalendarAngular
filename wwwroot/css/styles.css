@@ -1,0 +1,25 @@
+
+:root {
+    --brand-primary: #2052B4;
+}
+
+/* Add your custom styles here */
+.table-zebra tbody tr:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.event-pill {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: white;
+    margin-bottom: 2px;
+    font-size: 0.8em;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.event-pill-allday {
+    background-color: var(--brand-primary);
+}
